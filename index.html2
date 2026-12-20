@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IG is EZ — AI exam marking for IGCSE, O-Level and A-Level teachers</title>
+  <meta name="description" content="Upload the question paper, mark scheme and student answer sheets. IG is EZ marks each paper against the mark scheme, writes feedback and builds class results for Pearson Edexcel and Cambridge exams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .hero-gradient {
+      background-image: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(13, 148, 136, 0.12), transparent 70%), linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- ==================== LANDING VIEW ==================== -->
+  <div id="view-landing" class="min-h-screen bg-white text-slate-900">
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+      <div class="flex items-center gap-2.5 select-none">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
+          <i data-lucide="clipboard-check" class="h-5 w-5"></i>
+        </div>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">
+          IG is <span class="text-teal-600">EZ</span>
+        </span>
+      </div>
+      <button id="btn-header-auth" type="button" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 cursor-pointer">
+        Sign in
+      </button>
+    </header>
+
+    <main>
+      <section class="hero-gradient">
+        <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-24">
+          <div>
+            <p class="inline-flex rounded-full border border-teal-200/70 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
+              Pearson Edexcel · Cambridge International
+            </p>
+            <h1 class="mt-5 text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">
+              Mark a whole class of exam papers in the time it takes to mark one.
+            </h1>
+            <p class="mt-5 max-w-xl text-lg text-slate-600">
+              IG is EZ reads each student's answer sheet, marks it against your mark scheme and explains every lost mark. You stay in control of the final result.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button id="btn-hero-cta" type="button" class="inline-flex h-12 items-center justify-center rounded-lg bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 cursor-pointer">
+                Start marking
+              </button>
+            </div>
+            <p class="mt-4 text-sm text-slate-500">
+              IGCSE, O-Level and International A-Level · Sciences, Mathematics, English, Arabic and History
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.12)]" aria-hidden="true">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div>
+                <p class="text-xs font-medium text-slate-500">Example result</p>
+                <p class="text-lg font-bold text-slate-900">Biology · Paper 1</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-extrabold text-teal-600">85/100</p>
+                <p class="text-xs font-medium text-slate-500">Grade A</p>
+              </div>
+            </div>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                  <i data-lucide="check" class="h-4 w-4"></i>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-medium text-slate-900">1(a) Name the organelle</p>
+                  <p class="text-slate-600">Correct: mitochondrion.</p>
+                </div>
+                <span class="shrink-0 font-semibold text-slate-900">1/1</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                  <span class="text-xs font-bold">½</span>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-medium text-slate-900">2(b) Explain osmosis in the root hair cell</p>
+                  <p class="text-slate-600">Water movement described, but no mention of water potential or the partially permeable membrane.</p>
+                </div>
+                <span class="shrink-0 font-semibold text-slate-900">2/4</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700">
+                  <i data-lucide="x" class="h-4 w-4"></i>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-medium text-slate-900">3(c) Calculate the magnification</p>
+                  <p class="text-slate-600">Units were not converted before dividing. Convert mm to µm first.</p>
+                </div>
+                <span class="shrink-0 font-semibold text-slate-900">0/2</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">How it works</h2>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
+                <i data-lucide="file-up" class="h-5 w-5"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-500">Step 1</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Upload the exam</h3>
+            <p class="mt-2 text-sm text-slate-600">Add the blank question paper, the official mark scheme or a model answer, and your students' answer sheets as PDFs or photos.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
+                <i data-lucide="clipboard-check" class="h-5 w-5"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-500">Step 2</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">AI marks every paper</h3>
+            <p class="mt-2 text-sm text-slate-600">Each answer is read, including handwriting, and marked against the mark scheme with partial marks and accepted alternatives.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
+                <i data-lucide="shield-check" class="h-5 w-5"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-500">Step 3</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">You review and approve</h3>
+            <p class="mt-2 text-sm text-slate-600">Answers the AI is unsure about are flagged. Change any mark or comment; every change is recorded.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
+                <i data-lucide="line-chart" class="h-5 w-5"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-500">Step 4</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">See class results</h3>
+            <p class="mt-2 text-sm text-slate-600">Average, median, spread and grade distribution, with grades taken from the boundaries you enter.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200">
+      <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-slate-500 sm:px-6">
+        IG is EZ · Student papers are private to the teacher who uploads them.
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== AUTH VIEW ==================== -->
+  <div id="view-auth" class="hidden flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div class="flex justify-center">
+        <div class="flex items-center gap-2.5 select-none">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
+            <i data-lucide="clipboard-check" class="h-5 w-5"></i>
+          </div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900">
+            IG is <span class="text-teal-600">EZ</span>
+          </span>
+        </div>
+      </div>
+      <h1 class="mt-6 text-center text-2xl font-bold text-slate-900">Teacher sign in (preview)</h1>
+      <p class="mt-2 text-center text-sm text-slate-600">
+        In your real app, this connects to Supabase Auth. Click below to simulate signing in.
+      </p>
+      <div class="mt-6 flex flex-col gap-3">
+        <button id="btn-signin-confirm" type="button" class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 cursor-pointer">
+          Sign in as teacher
+        </button>
+        <button id="btn-auth-back" type="button" class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 cursor-pointer">
+          Back to landing page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div id="view-dashboard" class="hidden min-h-screen bg-slate-50 text-slate-900">
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <button id="btn-dash-logo" type="button" class="flex items-center gap-2.5 select-none cursor-pointer">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
+            <i data-lucide="clipboard-check" class="h-5 w-5"></i>
+          </div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900">
+            IG is <span class="text-teal-600">EZ</span>
+          </span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button id="btn-key-badge" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 transition-colors cursor-pointer">
+            <i data-lucide="key-round" class="h-3.5 w-3.5"></i>
+            <span id="key-badge-text">Connect API Key</span>
+          </button>
+          <button id="btn-dash-landing" type="button" class="inline-flex h-8 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-50 cursor-pointer">
+            Landing page
+          </button>
+          <button id="btn-signout" type="button" class="inline-flex h-8 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-50 cursor-pointer">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="text-2xl font-bold sm:text-3xl">Teacher Dashboard</h1>
+          <p class="mt-1 text-sm text-slate-600">
+            Connect your Gemini API key to mark student answers and chat with the AI assistant.
+          </p>
+        </div>
+
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+          <button data-tab="marker" type="button" class="tab-btn inline-flex items-center gap-2 rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors cursor-pointer">
+            <i data-lucide="clipboard-check" class="h-4 w-4"></i>
+            AI Marker
+          </button>
+          <button data-tab="chat" type="button" class="tab-btn inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900 cursor-pointer">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            AI Chatbot
+          </button>
+          <button data-tab="settings" type="button" class="tab-btn inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900 cursor-pointer">
+            <i data-lucide="key-round" class="h-4 w-4"></i>
+            API Key
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB: SETTINGS (API KEY HOLDER) -->
+      <div id="tab-settings" class="hidden mt-6 max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+            <i data-lucide="key-round" class="h-5 w-5"></i>
+          </span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Gemini API Key Holder</h2>
+            <p class="mt-1 text-sm text-slate-600">
+              Paste your Gemini API key from Google AI Studio (linked to a Google Cloud project). It is stored only in your browser's
+              <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">localStorage</code>
+              and sent directly to Google's Gemini API when you mark papers or chat.
+            </p>
+          </div>
+        </div>
+
+        <form id="form-api-key" class="mt-6 space-y-4">
+          <div>
+            <label for="input-api-key" class="block text-sm font-semibold text-slate-700">Gemini API Key</label>
+            <div class="relative mt-1.5">
+              <input id="input-api-key" type="password" placeholder="AIzaSy..." class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-3.5 pr-11 text-sm text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
+              <button id="btn-toggle-key" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Show API key">
+                <i id="icon-toggle-key" data-lucide="eye" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="key-status" class="hidden flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i>
+            <span id="key-status-text"></span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="inline-flex h-10 items-center justify-center rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 cursor-pointer">
+              Save API Key
+            </button>
+            <button id="btn-clear-key" type="button" class="hidden inline-flex h-10 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">
+              <i data-lucide="trash-2" class="mr-1.5 h-4 w-4"></i>
+              Clear key
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB: AI MARKER -->
+      <div id="tab-marker" class="mt-6 grid gap-6 lg:grid-cols-2">
+        <form id="form-marker" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">Mark a student answer</h2>
+
+          <div>
+            <label for="input-question" class="block text-sm font-semibold text-slate-700">Question</label>
+            <textarea id="input-question" rows="2" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20">2(b) Explain osmosis in the root hair cell. [4 marks]</textarea>
+          </div>
+
+          <div>
+            <label for="input-scheme" class="block text-sm font-semibold text-slate-700">Mark Scheme / Model Answer</label>
+            <textarea id="input-scheme" rows="4" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20">1 mark: movement of water molecules.
+1 mark: from a region of higher water potential to lower water potential (or down a water potential gradient).
+1 mark: across a partially permeable membrane.
+1 mark: into the root hair cell / vacuole.</textarea>
+          </div>
+
+          <div>
+            <label for="input-answer" class="block text-sm font-semibold text-slate-700">Student Answer</label>
+            <textarea id="input-answer" rows="4" class="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20">Water moves into the root hair cell from the soil because there is more water outside than inside.</textarea>
+          </div>
+
+          <div id="marker-error" class="hidden flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <i data-lucide="alert-circle" class="mt-0.5 h-4 w-4 shrink-0"></i>
+            <span id="marker-error-text"></span>
+          </div>
+
+          <button id="btn-mark-submit" type="submit" class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-teal-700 disabled:opacity-50 cursor-pointer">
+            <i data-lucide="sparkles" class="mr-2 h-4 w-4"></i>
+            <span>Mark Answer with AI</span>
+          </button>
+        </form>
+
+        <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">AI Marking Result</h2>
+          <div id="marker-empty" class="mt-4 flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+            <i data-lucide="clipboard-check" class="h-8 w-8 text-slate-400"></i>
+            <p class="mt-3 text-sm font-medium text-slate-700">No result yet</p>
+            <p class="mt-1 max-w-xs text-xs text-slate-500">
+              Click "Mark Answer with AI" to grade the student's answer against your mark scheme.
+            </p>
+          </div>
+          <div id="marker-loading" class="hidden mt-4 flex flex-1 flex-col items-center justify-center rounded-xl bg-slate-50 p-8 text-center">
+            <i data-lucide="loader-2" class="h-8 w-8 animate-spin text-teal-600"></i>
+            <p class="mt-3 text-sm font-medium text-slate-700">Reading answer and checking mark scheme...</p>
+          </div>
+          <div id="marker-result" class="hidden mt-4 flex-1 overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <pre id="marker-result-text" class="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: AI CHATBOT -->
+      <div id="tab-chat" class="hidden mt-6 flex h-[540px] flex-col rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
+              <i data-lucide="bot" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">IG is EZ AI Assistant</h2>
+              <p class="text-xs text-slate-500">Ask about mark schemes, feedback, or partial marks</p>
+            </div>
+          </div>
+          <button id="btn-clear-chat" type="button" class="inline-flex h-8 items-center justify-center rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer">
+            Clear chat
+          </button>
+        </div>
+
+        <div id="chat-messages" class="flex-1 space-y-4 overflow-y-auto p-5"></div>
+
+        <form id="form-chat" class="flex items-center gap-2 border-t border-slate-200 p-3.5">
+          <input id="input-chat" type="text" placeholder="Ask the AI marker a question..." class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20" />
+          <button id="btn-chat-send" type="submit" class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm hover:bg-teal-700 disabled:opacity-50 cursor-pointer">
+            <i data-lucide="send" class="h-4 w-4"></i>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ---- State ----
+    let signedIn = false;
+    let apiKey = "";
+    try {
+      apiKey = localStorage.getItem("ig_is_ez_gemini_api_key") || "";
+    } catch (e) {
+      apiKey = "";
+    }
+
+    let chatMessages = [
+      {
+        role: "assistant",
+        text: "Hi! I'm the IG is EZ AI assistant. Connect your Gemini API key in the API Key tab (or use the top bar) and ask me anything about mark schemes, grading boundaries, partial marks, or student feedback."
+      }
+    ];
+
+    // ---- Gemini API Helper ----
+    async function callGemini({ apiKey, prompt, systemInstruction }) {
+      const trimmedKey = (apiKey || "").trim();
+      if (!trimmedKey) {
+        throw new Error("Please add your Gemini API key in the API Key tab first.");
+      }
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(trimmedKey)}`;
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {})
+      };
+
+      let lastError;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            const msg = errData?.error?.message || `HTTP ${response.status}`;
+            if (response.status >= 400 && response.status < 500 && response.status !== 429) {
+              throw new Error(msg);
+            }
+            throw new Error(msg);
+          }
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("No response text returned from Gemini.");
+          return text;
+        } catch (err) {
+          lastError = err;
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 1000 * Math.pow(2, attempt)));
+          }
+        }
+      }
+      throw lastError;
+    }
+
+    // ---- View & Tab Navigation ----
+    function showView(view) {
+      document.getElementById("view-landing").classList.toggle("hidden", view !== "landing");
+      document.getElementById("view-auth").classList.toggle("hidden", view !== "auth");
+      document.getElementById("view-dashboard").classList.toggle("hidden", view !== "dashboard");
+      const headerBtn = document.getElementById("btn-header-auth");
+      const heroBtn = document.getElementById("btn-hero-cta");
+      if (signedIn) {
+        headerBtn.textContent = "Open dashboard";
+        headerBtn.className = "inline-flex h-10 items-center justify-center rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 cursor-pointer";
+        heroBtn.textContent = "Open dashboard";
+      } else {
+        headerBtn.textContent = "Sign in";
+        headerBtn.className = "inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 cursor-pointer";
+        heroBtn.textContent = "Start marking";
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function showTab(tab) {
+      ["marker", "chat", "settings"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? "tab-btn inline-flex items-center gap-2 rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors cursor-pointer"
+          : "tab-btn inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900 cursor-pointer";
+      });
+    }
+
+    function updateKeyUI() {
+      const hasKey = Boolean(apiKey.trim());
+      const badge = document.getElementById("btn-key-badge");
+      const badgeText = document.getElementById("key-badge-text");
+      const clearBtn = document.getElementById("btn-clear-key");
+      badge.className = hasKey
+        ? "inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 transition-colors cursor-pointer"
+        : "inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 transition-colors cursor-pointer";
+      badgeText.textContent = hasKey ? "API Key Connected" : "Connect API Key";
+      clearBtn.classList.toggle("hidden", !hasKey);
+      document.getElementById("input-api-key").value = apiKey;
+    }
+
+    function renderChat() {
+      const container = document.getElementById("chat-messages");
+      container.innerHTML = "";
+      chatMessages.forEach((msg) => {
+        const row = document.createElement("div");
+        row.className = `flex items-start gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`;
+
+        const avatar = document.createElement("span");
+        avatar.className = `flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+          msg.role === "user"
+            ? "bg-teal-600 text-white"
+            : msg.error
+            ? "bg-rose-100 text-rose-700"
+            : "bg-slate-100 text-slate-700"
+        }`;
+        avatar.innerHTML = msg.role === "user"
+          ? '<i data-lucide="user" class="h-4 w-4"></i>'
+          : '<i data-lucide="bot" class="h-4 w-4"></i>';
+
+        const bubble = document.createElement("div");
+        bubble.className = `max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+          msg.role === "user"
+            ? "bg-teal-600 text-white"
+            : msg.error
+            ? "border border-rose-200 bg-rose-50 text-rose-800"
+            : "bg-slate-100 text-slate-900"
+        }`;
+        bubble.textContent = msg.text;
+
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // ---- Event Listeners ----
+    document.getElementById("btn-header-auth").addEventListener("click", () => showView(signedIn ? "dashboard" : "auth"));
+    document.getElementById("btn-hero-cta").addEventListener("click", () => showView(signedIn ? "dashboard" : "auth"));
+    document.getElementById("btn-auth-back").addEventListener("click", () => showView("landing"));
+    document.getElementById("btn-signin-confirm").addEventListener("click", () => {
+      signedIn = true;
+      showView("dashboard");
+    });
+    document.getElementById("btn-dash-logo").addEventListener("click", () => showView("landing"));
+    document.getElementById("btn-dash-landing").addEventListener("click", () => showView("landing"));
+    document.getElementById("btn-signout").addEventListener("click", () => {
+      signedIn = false;
+      showView("landing");
+    });
+    document.getElementById("btn-key-badge").addEventListener("click", () => showTab("settings"));
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => showTab(btn.dataset.tab));
+    });
+
+    // API Key Holder
+    let keyVisible = false;
+    document.getElementById("btn-toggle-key").addEventListener("click", () => {
+      keyVisible = !keyVisible;
+      document.getElementById("input-api-key").type = keyVisible ? "text" : "password";
+      document.getElementById("btn-toggle-key").innerHTML = keyVisible
+        ? '<i data-lucide="eye-off" class="h-4 w-4"></i>'
+        : '<i data-lucide="eye" class="h-4 w-4"></i>';
+      lucide.createIcons();
+    });
+
+    document.getElementById("form-api-key").addEventListener("submit", (e) => {
+      e.preventDefault();
+      apiKey = document.getElementById("input-api-key").value.trim();
+      const status = document.getElementById("key-status");
+      const statusText = document.getElementById("key-status-text");
+      try {
+        if (apiKey) {
+          localStorage.setItem("ig_is_ez_gemini_api_key", apiKey);
+          statusText.textContent = "API key saved locally in your browser.";
+        } else {
+          localStorage.removeItem("ig_is_ez_gemini_api_key");
+          statusText.textContent = "API key cleared.";
+        }
+      } catch {
+        statusText.textContent = "API key updated for this session.";
+      }
+      status.classList.remove("hidden");
+      updateKeyUI();
+    });
+
+    document.getElementById("btn-clear-key").addEventListener("click", () => {
+      apiKey = "";
+      try { localStorage.removeItem("ig_is_ez_gemini_api_key"); } catch {}
+      document.getElementById("key-status-text").textContent = "API key removed.";
+      document.getElementById("key-status").classList.remove("hidden");
+      updateKeyUI();
+    });
+
+    // AI Marker
+    document.getElementById("form-marker").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = document.getElementById("input-question").value.trim();
+      const scheme = document.getElementById("input-scheme").value.trim();
+      const answer = document.getElementById("input-answer").value.trim();
+      const errBox = document.getElementById("marker-error");
+      const errText = document.getElementById("marker-error-text");
+      const emptyBox = document.getElementById("marker-empty");
+      const loadBox = document.getElementById("marker-loading");
+      const resBox = document.getElementById("marker-result");
+      const resText = document.getElementById("marker-result-text");
+      const submitBtn = document.getElementById("btn-mark-submit");
+
+      errBox.classList.add("hidden");
+      resBox.classList.add("hidden");
+      if (!question || !scheme || !answer) {
+        errText.textContent = "Please fill in the question, mark scheme, and student answer.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      loadBox.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      try {
+        const systemInstruction = "You are an expert Pearson Edexcel and Cambridge International IGCSE/O-Level/A-Level examiner. Mark the student's answer strictly against the provided mark scheme. Award partial marks fairly, accept valid equivalent wording, and clearly explain every awarded and lost mark. Keep the tone constructive and clear for teachers. Format your response with:\n1. **Score:** X/Y\n2. **Awarded marks:** bullet points\n3. **Missing points / lost marks:** bullet points\n4. **Student feedback:** concise paragraph\n5. **Flag for teacher review:** Yes/No and brief reason.";
+        const prompt = `Question:\n${question}\n\nMark Scheme:\n${scheme}\n\nStudent Answer:\n${answer}`;
+        const result = await callGemini({ apiKey, prompt, systemInstruction });
+        resText.textContent = result;
+        resBox.classList.remove("hidden");
+      } catch (err) {
+        errText.textContent = err.message || "Failed to mark paper. Check your Gemini API key.";
+        errBox.classList.remove("hidden");
+        emptyBox.classList.remove("hidden");
+      } finally {
+        loadBox.classList.add("hidden");
+        submitBtn.disabled = false;
+      }
+    });
+
+    // AI Chatbot
+    document.getElementById("btn-clear-chat").addEventListener("click", () => {
+      chatMessages = [{ role: "assistant", text: "Chat cleared. How can I help with marking today?" }];
+      renderChat();
+    });
+
+    document.getElementById("form-chat").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("input-chat");
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatMessages.push({ role: "user", text });
+      input.value = "";
+      renderChat();
+
+      const sendBtn = document.getElementById("btn-chat-send");
+      sendBtn.disabled = true;
+
+      try {
+        const systemInstruction = "You are IG is EZ, a helpful AI exam-marking assistant for IGCSE, O-Level, and A-Level teachers (Pearson Edexcel & Cambridge International). Help teachers interpret mark schemes, write clear student feedback, handle borderline/partial marks, and analyze class results. Keep answers concise and practical.";
+        const historyText = chatMessages.slice(-8).map((m) => `${m.role === "user" ? "Teacher" : "Assistant"}: ${m.text}`).join("\n\n");
+        const reply = await callGemini({ apiKey, prompt: historyText, systemInstruction });
+        chatMessages.push({ role: "assistant", text: reply });
+      } catch (err) {
+        chatMessages.push({
+          role: "assistant",
+          error: true,
+          text: err.message || "Could not reach Gemini API. Please check your API key in the API Key tab."
+        });
+      } finally {
+        sendBtn.disabled = false;
+        renderChat();
+      }
+    });
+
+    // ---- Init ----
+    updateKeyUI();
+    renderChat();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
