@@ -1,393 +1,869 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IG is EZ — exam marking for teachers</title>
-<style>
-:root{--t:#0f766e;--l:#ccfbf1;--b:#e2e8f0;--m:#64748b;--r:#dc2626;--g:#16a34a}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#0f172a;background:#f1f5f9}
-.w{max-width:1100px;margin:auto;padding:14px}.c{background:#fff;border:1px solid var(--b);border-radius:10px;padding:16px;margin-bottom:14px}
-button{background:var(--t);color:#fff;border:0;border-radius:6px;padding:8px 13px;font-weight:600;cursor:pointer}
-button.g{background:#fff;color:#0f172a;border:1px solid #cbd5e1}button.on{background:#0f172a}
-input,select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;width:100%;font:inherit}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>button{flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.m{color:var(--m)}.err{color:var(--r)}h2,h3{margin:0 0 8px}
-header{background:#fff;border-bottom:1px solid var(--b)}header .w{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:800}.logo i{color:var(--t);font-style:normal}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.kpi{font-size:24px;font-weight:800}table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--b);text-align:left}
-.bar{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;flex:3}.bar i{display:block;height:100%;background:var(--t)}
-.st{font-size:12px;padding:5px 0}
-/* report */
-.rp{background:#fff;border:1px solid var(--b);padding:28px;margin-bottom:20px;page-break-after:always}
-.rp h1{text-align:center;font-size:24px;margin:0 0 8px}.tag{text-align:center}.tag{display:block;width:max-content;margin:auto;background:#e2e8f0;border-radius:20px;padding:2px 12px;font-size:12px;font-weight:700}
-.ctr{text-align:center}hr.blue{border:0;border-top:3px solid #2563eb;margin:12px 0}
-.box{border:1px solid var(--b);border-radius:10px;text-align:center;padding:14px;margin-bottom:14px}.big{font-size:34px;font-weight:800;color:#0f766e}
-.toc th{background:#f1f5f9}.toc tr.ok td{background:#f0fdf4;border-left:0}.toc tr.bad td{background:#fef2f2}.toc tr.ok td:first-child{border-left:4px solid var(--g)}.toc tr.bad td:first-child{border-left:4px solid var(--r)}
-.q{margin-top:18px;page-break-inside:avoid}.qh{display:flex;justify-content:space-between;font-weight:700;border-bottom:3px solid #e2e8f0;padding-bottom:4px;margin-bottom:8px}
-.p{border-radius:8px;padding:8px 10px;margin-bottom:6px}.p.ok{background:#f0fdf4;border:1px solid #dcfce7;color:#14532d}.p.bad{background:#fef2f2;border-left:4px solid var(--r)}
-.ph{display:flex;justify-content:space-between;gap:8px;font-weight:700}.tk{color:var(--g);font-size:20px;font-weight:900}.cr{color:var(--r);font-size:20px;font-weight:900}
-.sc{width:64px;padding:2px 4px}.pr{display:none}
-dl{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;margin:6px 0}dt{font-weight:700}dd{margin:0}
-.ev{background:#fff;border:1px solid var(--b);border-radius:8px;padding:8px;margin-top:6px}
-@media print{@page{margin:12mm}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}.rp{border:0;padding:0}.sc{display:none}.pr{display:inline}.w{padding:0;max-width:none}}
-</style></head><body>
-
-<div id="login" class="w" style="max-width:380px;margin-top:9vh"><div class="c">
-<div class="logo">IG is <i>EZ</i></div><p class="m">Teacher sign in</p><p id="ld" class="err">Loading… if this message stays, your browser blocked the script.</p>
-<form id="lf"><input id="em" type="email" placeholder="Email" required autocomplete="username"><br><br>
-<input id="pw" type="password" placeholder="Password" required autocomplete="current-password">
-<p id="lerr" class="err"></p><button style="width:100%">Sign in</button></form></div></div>
-
-<div id="app" hidden>
-<header class="no-print"><div class="w"><div class="logo">IG is <i>EZ</i></div>
-<div class="row" style="flex:none"><span>Batch</span><select id="bsel" style="width:160px"></select><span class="m" id="who"></span><button class="g" id="out">Sign out</button></div></div></header>
-<div class="w">
-<div class="tabs no-print"><button data-t="batches">Batches &amp; grades</button><button data-t="mark">Upload &amp; mark</button><button data-t="report">Reports</button><button data-t="key">API key</button></div>
-
-<div id="t-batches" class="no-print">
-<div class="grid"><div class="c"><div class="m">Marked papers</div><div class="kpi" id="kn">0</div></div><div class="c"><div class="m">Average</div><div class="kpi" id="ka">—</div></div><div class="c"><div class="m">Median</div><div class="kpi" id="kmed">—</div></div><div class="c"><div class="m">Spread</div><div class="kpi" id="ksp">—</div></div></div>
-<div class="grid"><div class="c"><h3>Batches</h3><form id="nb" class="row"><input id="nbn" placeholder="e.g. Grade 10D"><button>Create</button></form><br><button class="g" id="db">Delete this batch</button></div>
-<div class="c"><h3>Grade boundaries (%)</h3><div class="row"><label>A*<input id="b_astar" type="number"></label><label>A<input id="b_a" type="number"></label><label>B<input id="b_b" type="number"></label><label>C<input id="b_c" type="number"></label><label>D<input id="b_d" type="number"></label></div><br>
-<div class="row"><button id="sb">Save</button><button class="g" id="auto">Generate from class results</button></div><p class="m" style="font-size:12px">Generate sets boundaries at the 90th, 75th, 55th, 35th and 20th percentile of this batch (needs 3+ papers; 10+ is better). Review and adjust before saving.</p></div></div>
-<div class="c"><h3>Grade distribution</h3><div id="dist"></div></div>
-<div class="c"><h3>Marked papers</h3><table><tr><th>Student</th><th>Score</th><th>%</th><th>Grade</th><th></th></tr><tbody id="rtab"></tbody></table></div></div>
-
-<div id="t-mark" class="no-print" hidden><div class="c"><h2>Upload files to be marked</h2>
-<p class="m">PDF or photos. The AI reads the question paper and mark scheme, then marks each student script question by question.</p>
-<label>Question paper<input id="fq" type="file" accept=".pdf,image/*"></label><br><br>
-<label>Mark scheme<input id="fm" type="file" accept=".pdf,image/*"></label><br><br>
-<label>Student answer sheets (one file per student)<input id="fs" type="file" accept=".pdf,image/*" multiple></label><br><br>
-<button id="go">Mark all papers</button><div id="prog"></div></div></div>
-
-<div id="t-report" hidden><div class="c no-print"><div class="row"><select id="rsel"></select><button class="g" id="mo">Mistakes-focused: ON</button><button id="pdf">Save as PDF</button><button class="g" id="csv">Export CSV</button></div>
-<p class="m" style="font-size:12px">Save as PDF opens the print dialog: choose “Save as PDF”. Pick “All students” to get one report per student in a single PDF. Edit any mark below; totals and grade update.</p></div>
-<div id="rep"></div></div>
-
-<div id="t-key" class="no-print" hidden><div class="c"><h2>Gemini API key</h2><p class="m">Stored only in this browser for your account.</p><form id="kf" class="row"><input id="ki" type="password" placeholder="AIza..."><button>Save</button></form><p id="kmsg" class="m"></p></div></div>
-</div></div>
-
-<script>var __defProp = Object.defineProperty;
-var __getOwnPropSymbols = Object.getOwnPropertySymbols;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __propIsEnum = Object.prototype.propertyIsEnumerable;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
-var __spreadValues = (a, b) => {
-  for (var prop in b || (b = {}))
-    if (__hasOwnProp.call(b, prop))
-      __defNormalProp(a, prop, b[prop]);
-  if (__getOwnPropSymbols)
-    for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop))
-        __defNormalProp(a, prop, b[prop]);
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IG is EZ — exam marking for teachers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --t: #0f766e;
+      --l: #ccfbf1;
+      --b: #e2e8f0;
+      --m: #64748b;
+      --r: #dc2626;
+      --g: #16a34a;
     }
-  return a;
-};
-var __async = (__this, __arguments, generator) => {
-  return new Promise((resolve, reject) => {
-    var fulfilled = (value) => {
-      try {
-        step(generator.next(value));
-      } catch (e) {
-        reject(e);
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font: 14px/1.5 "Inter", "Segoe UI", system-ui, sans-serif;
+      color: #0f172a;
+      background: #f1f5f9;
+    }
+    .w { max-width: 1120px; margin: auto; padding: 14px; }
+    .c { background: #fff; border: 1px solid var(--b); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    button { background: var(--t); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    button:hover:not(:disabled) { opacity: 0.94; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.g { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+    input, select, textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; font: inherit; background: #fff; }
+    textarea { resize: vertical; min-height: 70px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .row > button { flex: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .m { color: var(--m); }
+    .err { color: var(--r); }
+    h2, h3 { margin: 0 0 8px; font-weight: 700; }
+    header { background: #fff; border-bottom: 1px solid var(--b); }
+    header .w { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .logo i { color: var(--t); font-style: normal; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--b); background: #f8fafc; color: #334155; cursor: pointer;
+    }
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .pill.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .pill.ok::before { background: var(--g); }
+    .pill.off { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .pill.off::before { background: var(--r); }
+    .pill.chk { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .pill.chk::before { background: #d97706; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .kpi { font-size: 24px; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: 8px; border-bottom: 1px solid var(--b); text-align: left; }
+    .bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; flex: 3; }
+    .bar i { display: block; height: 100%; background: var(--t); }
+    .st { font-size: 12px; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .chat-box { max-height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #f8fafc; border: 1px solid var(--b); border-radius: 10px; margin-bottom: 10px; }
+    .msg { padding: 10px 12px; border-radius: 10px; max-width: 85%; white-space: pre-wrap; word-break: break-word; }
+    .msg.u { align-self: flex-end; background: var(--t); color: #fff; }
+    .msg.a { align-self: flex-start; background: #fff; border: 1px solid var(--b); }
+    .msg.err-msg { align-self: flex-start; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    /* Printable report layout */
+    .rp { background: #fff; border: 1px solid var(--b); border-radius: 12px; padding: 28px; margin-bottom: 20px; page-break-after: always; }
+    .rp h1 { text-align: center; font-size: 24px; font-weight: 800; margin: 0 0 8px; }
+    .tag { display: block; width: max-content; margin: auto; background: #e2e8f0; border-radius: 20px; padding: 2px 12px; font-size: 12px; font-weight: 700; }
+    .ctr { text-align: center; }
+    hr.blue { border: 0; border-top: 3px solid #2563eb; margin: 12px 0; }
+    .box { border: 1px solid var(--b); border-radius: 10px; text-align: center; padding: 14px; margin-bottom: 14px; }
+    .big { font-size: 34px; font-weight: 800; color: #0f766e; }
+    .toc th { background: #f1f5f9; }
+    .toc tr.ok td { background: #f0fdf4; }
+    .toc tr.bad td { background: #fef2f2; }
+    .toc tr.ok td:first-child { border-left: 4px solid var(--g); }
+    .toc tr.bad td:first-child { border-left: 4px solid var(--r); }
+    .q { margin-top: 18px; page-break-inside: avoid; }
+    .qh { display: flex; justify-content: space-between; font-weight: 700; border-bottom: 3px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 8px; }
+    .p { border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+    .p.ok { background: #f0fdf4; border: 1px solid #dcfce7; color: #14532d; }
+    .p.bad { background: #fef2f2; border-left: 4px solid var(--r); }
+    .ph { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+    .tk { color: var(--g); font-size: 20px; font-weight: 900; }
+    .cr { color: var(--r); font-size: 20px; font-weight: 900; }
+    .sc { width: 68px; padding: 2px 6px; }
+    .pr { display: none; }
+    dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; margin: 6px 0; }
+    dt { font-weight: 700; }
+    dd { margin: 0; }
+    .ev { background: #fff; border: 1px solid var(--b); border-radius: 8px; padding: 8px; margin-top: 6px; }
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .rp { border: 0; padding: 0; border-radius: 0; }
+      .sc { display: none; }
+      .pr { display: inline; }
+      .w { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Teacher Sign-In Screen -->
+  <div id="login" class="w" style="max-width:400px;margin-top:8vh">
+    <div class="c">
+      <div class="row" style="justify-content:space-between;margin-bottom:4px">
+        <div class="logo">IG is <i>EZ</i></div>
+        <span class="pill api-pill" title="Click to check Gemini API status">API: Unknown</span>
+      </div>
+      <p class="m">Teacher sign in</p>
+      <p id="ld" class="err">Loading… if this message stays, your browser blocked the script.</p>
+      <form id="lf">
+        <input id="em" type="email" placeholder="Email" required autocomplete="username"><br><br>
+        <input id="pw" type="password" placeholder="Password" required autocomplete="current-password">
+        <p id="lerr" class="err"></p>
+        <button style="width:100%">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div id="app" hidden>
+    <header class="no-print">
+      <div class="w">
+        <div class="row" style="flex:none">
+          <div class="logo">IG is <i>EZ</i></div>
+          <span class="pill api-pill" title="Click to test Gemini API">API: Unknown</span>
+        </div>
+        <div class="row" style="flex:none">
+          <span>Batch</span>
+          <select id="bsel" style="width:160px"></select>
+          <span class="m" id="who"></span>
+          <button class="g" id="out">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="w">
+      <div id="banner" class="c no-print" hidden style="border-color:#fecaca;background:#fef2f2;color:#991b1b"></div>
+
+      <div class="tabs no-print">
+        <button data-t="batches">Batches &amp; grades</button>
+        <button data-t="mark">Upload &amp; mark</button>
+        <button data-t="report">Reports</button>
+        <button data-t="chat">AI chat</button>
+        <button data-t="key">API key</button>
+      </div>
+
+      <!-- Batches & Grades -->
+      <div id="t-batches" class="no-print">
+        <div class="grid">
+          <div class="c"><div class="m">Marked papers</div><div class="kpi" id="kn">0</div></div>
+          <div class="c"><div class="m">Average</div><div class="kpi" id="ka">—</div></div>
+          <div class="c"><div class="m">Median</div><div class="kpi" id="kmed">—</div></div>
+          <div class="c"><div class="m">Spread</div><div class="kpi" id="ksp">—</div></div>
+        </div>
+        <div class="grid">
+          <div class="c">
+            <h3>Batches</h3>
+            <form id="nb" class="row"><input id="nbn" placeholder="e.g. Grade 10D"><button>Create</button></form><br>
+            <button class="g" id="db">Delete this batch</button>
+          </div>
+          <div class="c">
+            <h3>Grade boundaries (%)</h3>
+            <div class="row">
+              <label>A*<input id="b_astar" type="number"></label>
+              <label>A<input id="b_a" type="number"></label>
+              <label>B<input id="b_b" type="number"></label>
+              <label>C<input id="b_c" type="number"></label>
+              <label>D<input id="b_d" type="number"></label>
+            </div><br>
+            <div class="row">
+              <button id="sb">Save</button>
+              <button class="g" id="auto">Generate from class results</button>
+            </div>
+            <p class="m" style="font-size:12px">Generate sets boundaries at the 90th, 75th, 55th, 35th and 20th percentile of this batch (needs 3+ papers; 10+ is better).</p>
+          </div>
+        </div>
+        <div class="c"><h3>Grade distribution</h3><div id="dist"></div></div>
+        <div class="c">
+          <h3>Marked papers</h3>
+          <table>
+            <thead><tr><th>Student</th><th>Score</th><th>%</th><th>Grade</th><th></th></tr></thead>
+            <tbody id="rtab"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Upload & Mark -->
+      <div id="t-mark" class="no-print" hidden>
+        <div class="c">
+          <h2>Upload files to be marked</h2>
+          <p class="m">PDF or photos. Supports up to 20 student files per batch run with parallel workers, stop control, and per-file retry.</p>
+          <label>Question paper<input id="fq" type="file" accept=".pdf,image/*"></label><br><br>
+          <label>Mark scheme<input id="fm" type="file" accept=".pdf,image/*"></label><br><br>
+          <label>Student answer sheets (up to 20 files, one per student)<input id="fs" type="file" accept=".pdf,image/*" multiple></label><br><br>
+          <div class="row" style="max-width:460px;margin-bottom:12px">
+            <label>Max files / run<input id="maxf" type="number" min="1" max="50" value="20"></label>
+            <label>Parallel workers<input id="conc" type="number" min="1" max="6" value="3"></label>
+          </div>
+          <button id="go">Mark all papers</button>
+          <button class="g" id="stop" hidden>Stop</button>
+          <div id="prog" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div id="t-report" hidden>
+        <div class="c no-print">
+          <div class="row">
+            <select id="rsel"></select>
+            <button class="g" id="mo">Mistakes-focused: ON</button>
+            <button id="pdf">Save as PDF</button>
+            <button class="g" id="csv">Export CSV</button>
+          </div>
+          <p class="m" style="font-size:12px">Edit any mark below; totals and grade update immediately. Choose “All students” to print one report per student.</p>
+        </div>
+        <div id="rep"></div>
+      </div>
+
+      <!-- AI Chat -->
+      <div id="t-chat" class="no-print" hidden>
+        <div class="c">
+          <div class="row" style="margin-bottom:10px">
+            <div>
+              <h2>AI marking assistant</h2>
+              <p class="m" style="margin:0">Ask about class misconceptions, draft re-teach worksheets, or review student marks.</p>
+            </div>
+            <select id="cscope" style="width:220px;flex:none">
+              <option value="batch">Current batch summary</option>
+              <option value="all">All marked papers (detailed)</option>
+              <option value="none">General examiner chat</option>
+            </select>
+            <button class="g" id="cclear">Clear chat</button>
+          </div>
+          <div id="cbox" class="chat-box"></div>
+          <form id="cf" class="row">
+            <textarea id="ci" placeholder="e.g. Which questions had the lowest average? Draft a 10-minute starter on the top mistake." required></textarea>
+            <button id="csend">Send</button>
+          </form>
+          <p id="cerr" class="err" style="margin:6px 0 0"></p>
+        </div>
+      </div>
+
+      <!-- API Key & Model -->
+      <div id="t-key" class="no-print" hidden>
+        <div class="c">
+          <h2>Gemini API key &amp; model</h2>
+          <p class="m">Stored only in this browser for your account.</p>
+          <form id="kf" class="row">
+            <input id="ki" type="password" placeholder="AIza...">
+            <select id="mdl" style="max-width:260px">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (recommended)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+              <option value="gemini-3.5-pro">gemini-3.5-pro</option>
+            </select>
+            <button>Save</button>
+            <button type="button" class="g" id="testapi">Test API</button>
+          </form>
+          <p id="kmsg" class="m"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hide the script-blocked loading notice immediately once JS executes.
+    const ldEl = document.getElementById("ld");
+    if (ldEl) ldEl.style.display = "none";
+
+    // Teacher account SHA-256 hashes (teacher01..teacher20)
+    const T = [
+      { e: "teacher01@school.example", h: "69c9dfcfd7d4d5ca6d3203a6cbd3498a9f6015785551e3ac3845e7a387d57315" },
+      { e: "teacher02@school.example", h: "3741d61a048cdbc705ca0f13a8488a6a135159c0d2e8717daf8099bdf7e4fec4" },
+      { e: "teacher03@school.example", h: "70e72a5880b5eefb0d2fb79a7fbbb51d9b3cfe2b701e43d5753948f90ae4dc97" },
+      { e: "teacher04@school.example", h: "680c28decfad4dcc3f311c9b774f15336f420134645e0473407f47dadd4103d2" },
+      { e: "teacher05@school.example", h: "d328c73e6c91d866b9f4d76c297ddf8a95f0dc61292c9bd89fba5574c6e9d0ad" },
+      { e: "teacher06@school.example", h: "3e07166dec2f0273b91e4f551988dfff08174d75e406b43ee4c351c5ac182a12" },
+      { e: "teacher07@school.example", h: "0cbb91600971e95c1d52e36c8a7ca67481a0ee3f62e7c4fced4669f55cf6f7ae" },
+      { e: "teacher08@school.example", h: "b9ea97d0cd2f8b4f76b432ac1721163d42e5610f8b75fbaceb2e82909a4fbc1f" },
+      { e: "teacher09@school.example", h: "b7a562749e4b242e0d75f6766ecf738d549e0ae07a5d9a49cf3e7fb99b85f7b0" },
+      { e: "teacher10@school.example", h: "fbe3c4d49cbc77156d01a1f2ca5321e6746275093b8a64a3c76da9cf728d0a09" },
+      { e: "teacher11@school.example", h: "ff69a21454185321a0aee91fe6e315d031d70d905a0410e3c80e3454ab6073b4" },
+      { e: "teacher12@school.example", h: "5e9381e0d24f7ec5585ac3223bc001cd034096c144134a16fb313844fceea83e" },
+      { e: "teacher13@school.example", h: "ed2faf0bf72d4feaea1c4100963b106e14f1e367f1d825bd0132329c31579143" },
+      { e: "teacher14@school.example", h: "99d81b567bfc4cfa63d9f71664b35f8fda0b27c300773f1b2492e6f2aac20917" },
+      { e: "teacher15@school.example", h: "5cc31c5b44ff3409f4d1b0b38e5ddbf62fd0d678d3f51238bb26df459d3e612c" },
+      { e: "teacher16@school.example", h: "bb11436e18754f721e7f906df16f3ec465a288b9548061e39bbce6f6fdcbc84a" },
+      { e: "teacher17@school.example", h: "d5376f4adf70f94d117bfc366a45744a733968c4e977f5474e997497b6c1752e" },
+      { e: "teacher18@school.example", h: "dbc61eb0b4b0055ff3c128d04cec1d977173ac92191f2febc98f42d9682d6fc6" },
+      { e: "teacher19@school.example", h: "4fba2c5fe6b2504445dd924b454b1bfcb4cd1d864f56dcf10a97c25b1384c72d" },
+      { e: "teacher20@school.example", h: "7bcdd57b758ca907c0311f66b2ee0105c6c713fc06d75cf56f425c70efc0a150" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s != null ? s : "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const DB = { astar: 85, a: 75, b: 65, c: 55, d: 45 };
+    const mkB = (id, name) => ({ id, name, b: { ...DB }, res: [], chat: [] });
+
+    let me = "";
+    let K = "";
+    let MODEL = "gemini-2.5-flash";
+    let S;
+    let cur = "*";
+    let mo = true;
+    let abortRun = false;
+    let chatBusy = false;
+
+    function showBanner(msg) {
+      const el = $("banner");
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = !msg;
+    }
+
+    window.onerror = (m) => {
+      const e = $("lerr");
+      if (e) e.textContent = "Script error: " + m;
+      if (ldEl) ldEl.style.display = "none";
+      showBanner("Script error: " + m);
+    };
+
+    // Safe storage wrapper with in-memory fallback
+    const mem = {};
+    const ls = {
+      g: (k) => {
+        try {
+          const v = localStorage.getItem(k);
+          if (v !== null) return v;
+        } catch (_) {}
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      },
+      s: (k, v) => {
+        mem[k] = v;
+        try { localStorage.setItem(k, v); } catch (_) {}
       }
     };
-    var rejected = (value) => {
-      try {
-        step(generator.throw(value));
-      } catch (e) {
-        reject(e);
+
+    // Dedicated Gemini API status pills
+    function setApiPills(state, text) {
+      document.querySelectorAll(".api-pill").forEach((el) => {
+        el.className = "pill api-pill " + state;
+        el.textContent = text;
+      });
+    }
+
+    async function checkApiStatus(key = K, model = MODEL) {
+      if (!key) {
+        setApiPills("off", "API: No key");
+        return { online: false, detail: "No Gemini API key set." };
       }
+      setApiPills("chk", "API: Checking…");
+      const t0 = performance.now();
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6000);
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}`, {
+          headers: { "x-goog-api-key": key },
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        const ms = Math.round(performance.now() - t0);
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) {
+          setApiPills("ok", `API: Online (${ms}ms)`);
+          return { online: true, status: r.status, ms, detail: `API online (${model}, ${ms}ms).` };
+        }
+        const msg = d.error?.message || `HTTP ${r.status}`;
+        if (r.status === 401 || r.status === 403) setApiPills("off", "API: Key error");
+        else if (r.status === 404) setApiPills("chk", "API: Model 404");
+        else setApiPills("off", `API: Error ${r.status}`);
+        return { online: false, status: r.status, ms, detail: `API responded ${r.status}: ${msg}` };
+      } catch (err) {
+        setApiPills("off", "API: Offline");
+        return { online: false, detail: `API unreachable: ${err.message}` };
+      }
+    }
+
+    document.querySelectorAll(".api-pill").forEach((el) => {
+      el.onclick = async () => {
+        const res = await checkApiStatus();
+        if ($("kmsg")) $("kmsg").textContent = res.detail;
+      };
+    });
+
+    // Pure JS SHA-256 implementation for offline-capable credential hashing
+    function sha256js(s) {
+      const k = [], h = [];
+      let p = 2, n = 0;
+      while (n < 64) {
+        let ok = 1;
+        for (let d = 2; d * d <= p; d++) if (p % d === 0) { ok = 0; break; }
+        if (ok) {
+          if (n < 8) h[n] = ((Math.pow(p, 0.5) % 1) * 4294967296) | 0;
+          k[n] = ((Math.pow(p, 1 / 3) % 1) * 4294967296) | 0;
+          n++;
+        }
+        p++;
+      }
+      const bytes = new TextEncoder().encode(s);
+      const m = Array.from(bytes);
+      const bitLen = m.length * 8;
+      m.push(0x80);
+      while (m.length % 64 !== 56) m.push(0);
+      for (let i = 7; i >= 0; i--) m.push(i > 3 ? 0 : (bitLen >>> (i * 8)) & 255);
+      let H = h.slice();
+      for (let o = 0; o < m.length; o += 64) {
+        const w = new Array(64);
+        for (let i = 0; i < 16; i++) {
+          w[i] = (m[o + 4 * i] << 24) | (m[o + 4 * i + 1] << 16) | (m[o + 4 * i + 2] << 8) | m[o + 4 * i + 3];
+        }
+        for (let i = 16; i < 64; i++) {
+          const a2 = w[i - 15], c2 = w[i - 2];
+          const s0 = ((a2 >>> 7) | (a2 << 25)) ^ ((a2 >>> 18) | (a2 << 14)) ^ (a2 >>> 3);
+          const s1 = ((c2 >>> 17) | (c2 << 15)) ^ ((c2 >>> 19) | (c2 << 13)) ^ (c2 >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+        }
+        let [a, b, c, d, e, f, g, q] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (q + S1 + ch + k[i] + w[i]) | 0;
+          const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+          const mj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + mj) | 0;
+          q = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H = H.map((x, i) => (x + [a, b, c, d, e, f, g, q][i]) | 0);
+      }
+      return H.map((x) => ("00000000" + (x >>> 0).toString(16)).slice(-8)).join("");
+    }
+
+    const save = () => ls.s("igez:" + me, JSON.stringify(S));
+    const B = () => S.batches.find((x) => x.id === S.a) || S.batches[0];
+    const qt = (q) => (q.parts || []).reduce((a, p) => ({ g: a.g + (+p.got || 0), m: a.m + (+p.max || 0) }), { g: 0, m: 0 });
+    const tot = (r) => {
+      let g = 0, m = 0;
+      (r.qs || []).forEach((q) => { const t = qt(q); g += t.g; m += t.m; });
+      return { g, m, p: m ? (g / m) * 100 : 0 };
     };
-    var step = (x) => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
-    step((generator = generator.apply(__this, __arguments)).next());
-  });
-};
-window.onerror = function(m) {
-  var e = document.getElementById("lerr");
-  if (e) e.textContent = "Script error: " + m;
-};
-const T = [{ "e": "teacher01@school.example", "h": "69c9dfcfd7d4d5ca6d3203a6cbd3498a9f6015785551e3ac3845e7a387d57315" }, { "e": "teacher02@school.example", "h": "3741d61a048cdbc705ca0f13a8488a6a135159c0d2e8717daf8099bdf7e4fec4" }, { "e": "teacher03@school.example", "h": "70e72a5880b5eefb0d2fb79a7fbbb51d9b3cfe2b701e43d5753948f90ae4dc97" }, { "e": "teacher04@school.example", "h": "680c28decfad4dcc3f311c9b774f15336f420134645e0473407f47dadd4103d2" }, { "e": "teacher05@school.example", "h": "d328c73e6c91d866b9f4d76c297ddf8a95f0dc61292c9bd89fba5574c6e9d0ad" }, { "e": "teacher06@school.example", "h": "3e07166dec2f0273b91e4f551988dfff08174d75e406b43ee4c351c5ac182a12" }, { "e": "teacher07@school.example", "h": "0cbb91600971e95c1d52e36c8a7ca67481a0ee3f62e7c4fced4669f55cf6f7ae" }, { "e": "teacher08@school.example", "h": "b9ea97d0cd2f8b4f76b432ac1721163d42e5610f8b75fbaceb2e82909a4fbc1f" }, { "e": "teacher09@school.example", "h": "b7a562749e4b242e0d75f6766ecf738d549e0ae07a5d9a49cf3e7fb99b85f7b0" }, { "e": "teacher10@school.example", "h": "fbe3c4d49cbc77156d01a1f2ca5321e6746275093b8a64a3c76da9cf728d0a09" }, { "e": "teacher11@school.example", "h": "ff69a21454185321a0aee91fe6e315d031d70d905a0410e3c80e3454ab6073b4" }, { "e": "teacher12@school.example", "h": "5e9381e0d24f7ec5585ac3223bc001cd034096c144134a16fb313844fceea83e" }, { "e": "teacher13@school.example", "h": "ed2faf0bf72d4feaea1c4100963b106e14f1e367f1d825bd0132329c31579143" }, { "e": "teacher14@school.example", "h": "99d81b567bfc4cfa63d9f71664b35f8fda0b27c300773f1b2492e6f2aac20917" }, { "e": "teacher15@school.example", "h": "5cc31c5b44ff3409f4d1b0b38e5ddbf62fd0d678d3f51238bb26df459d3e612c" }, { "e": "teacher16@school.example", "h": "bb11436e18754f721e7f906df16f3ec465a288b9548061e39bbce6f6fdcbc84a" }, { "e": "teacher17@school.example", "h": "d5376f4adf70f94d117bfc366a45744a733968c4e977f5474e997497b6c1752e" }, { "e": "teacher18@school.example", "h": "dbc61eb0b4b0055ff3c128d04cec1d977173ac92191f2febc98f42d9682d6fc6" }, { "e": "teacher19@school.example", "h": "4fba2c5fe6b2504445dd924b454b1bfcb4cd1d864f56dcf10a97c25b1384c72d" }, { "e": "teacher20@school.example", "h": "7bcdd57b758ca907c0311f66b2ee0105c6c713fc06d75cf56f425c70efc0a150" }];
-const $ = (i) => document.getElementById(i), esc = (s) => String(s != null ? s : "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const DB = { astar: 85, a: 75, b: 65, c: 55, d: 45 }, mkB = (id, name) => ({ id, name, b: __spreadValues({}, DB), res: [] });
-let me, K = "", S, cur = "*", mo = true;
-const mem = {}, ls = { g: (k) => {
-  var _a;
-  try {
-    const v = localStorage.getItem(k);
-    if (v !== null) return v;
-  } catch (e) {
-  }
-  return (_a = mem[k]) != null ? _a : null;
-}, s: (k, v) => {
-  mem[k] = v;
-  try {
-    localStorage.setItem(k, v);
-  } catch (e) {
-  }
-} };
-function sha256js(s) {
-  const k = [], h = [];
-  let p = 2, n = 0;
-  while (n < 64) {
-    let ok = 1;
-    for (let d = 2; d * d <= p; d++) if (p % d == 0) {
-      ok = 0;
-      break;
+    const grade = (p, b) => p >= b.astar ? "A*" : p >= b.a ? "A" : p >= b.b ? "B" : p >= b.c ? "C" : p >= b.d ? "D" : "U";
+
+    // Auth flow
+    $("lf").onsubmit = async (e) => {
+      e.preventDefault();
+      const em = $("em").value.trim().toLowerCase();
+      const pw = $("pw").value.trim();
+      const h = sha256js(em + ":" + pw);
+      if (!T.some((t) => t.e === em && t.h === h)) {
+        $("lerr").textContent = "Wrong email or password.";
+        return;
+      }
+      me = em;
+      try { S = JSON.parse(ls.g("igez:" + me)); } catch (_) {}
+      if (!S || !Array.isArray(S.batches) || !S.batches.length) {
+        S = { a: "b1", batches: [mkB("b1", "Grade 9")] };
+      }
+      S.batches.forEach((b) => { if (!Array.isArray(b.chat)) b.chat = []; });
+      K = ls.g("igezk:" + me) || "";
+      MODEL = ls.g("igezm:" + me) || "gemini-2.5-flash";
+      $("ki").value = K;
+      $("mdl").value = MODEL;
+      $("who").textContent = me;
+      $("login").hidden = true;
+      $("app").hidden = false;
+      tab("mark");
+      render();
+      const res = await checkApiStatus();
+      $("kmsg").textContent = res.detail;
+    };
+
+    $("out").onclick = () => location.reload();
+
+    function tab(t) {
+      ["batches", "mark", "report", "chat", "key"].forEach((x) => { $("t-" + x).hidden = x !== t; });
+      document.querySelectorAll(".tabs button").forEach((b) => { b.className = b.dataset.t === t ? "" : "g"; });
+      if (t === "chat") renderChat();
     }
-    if (ok) {
-      if (n < 8) h[n] = Math.pow(p, 0.5) % 1 * 4294967296 | 0;
-      k[n] = Math.pow(p, 1 / 3) % 1 * 4294967296 | 0;
-      n++;
+    document.querySelectorAll(".tabs button").forEach((b) => { b.onclick = () => tab(b.dataset.t); });
+
+    function render() {
+      const b = B();
+      if (!Array.isArray(b.chat)) b.chat = [];
+      const rs = b.res.map((r) => ({ r, ...tot(r) }));
+      const ps = rs.map((x) => x.p).sort((x, y) => x - y);
+      const n = ps.length;
+
+      $("bsel").innerHTML = S.batches.map((x) => `<option value="${esc(x.id)}" ${x.id === b.id ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+      $("kn").textContent = n;
+      $("ka").textContent = n ? (ps.reduce((a, c) => a + c, 0) / n).toFixed(1) + "%" : "—";
+      $("kmed").textContent = n ? (n % 2 ? ps[(n - 1) / 2] : (ps[n / 2 - 1] + ps[n / 2]) / 2).toFixed(1) + "%" : "—";
+      $("ksp").textContent = n ? ps[0].toFixed(0) + "–" + ps[n - 1].toFixed(0) + "%" : "—";
+
+      for (const k in b.b) $("b_" + k).value = b.b[k];
+
+      const d = { "A*": 0, A: 0, B: 0, C: 0, D: 0, U: 0 };
+      rs.forEach((x) => { d[grade(x.p, b.b)]++; });
+      $("dist").innerHTML = Object.keys(d).map((g) => {
+        const c = d[g];
+        return `<div class="row"><b style="flex:0 0 30px">${g}</b><div class="bar"><i style="width:${n ? (c / n) * 100 : 0}%"></i></div><span style="flex:0 0 30px">${c}</span></div>`;
+      }).join("");
+
+      $("rtab").innerHTML = rs.map((x) =>
+        `<tr><td>${esc(x.r.name)}</td><td>${x.g}/${x.m}</td><td>${x.p.toFixed(1)}%</td><td>${grade(x.p, b.b)}</td><td><button class="g" onclick="delPaper('${esc(x.r.id)}')">Delete</button></td></tr>`
+      ).join("") || '<tr><td colspan="5" class="m">No marked papers yet.</td></tr>';
+
+      $("rsel").innerHTML = '<option value="*">All students</option>' + b.res.map((r) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
+      $("rsel").value = cur;
+      if ($("rsel").value !== cur) { cur = "*"; $("rsel").value = "*"; }
+
+      const L = cur === "*" ? b.res : b.res.filter((r) => r.id === cur);
+      $("rep").innerHTML = L.map((r) => repHTML(r, b)).join("") || '<p class="m no-print">Mark a paper to see its report.</p>';
     }
-    p++;
-  }
-  const m = unescape(encodeURIComponent(s)).split("").map(function(c) {
-    return c.charCodeAt(0);
-  }), l = m.length * 8;
-  m.push(128);
-  while (m.length % 64 != 56) m.push(0);
-  for (let i = 7; i >= 0; i--) m.push(i > 3 ? 0 : l >>> i * 8 & 255);
-  let H = h.slice();
-  for (let o = 0; o < m.length; o += 64) {
-    const w = [];
-    for (let i = 0; i < 16; i++) w[i] = m[o + 4 * i] << 24 | m[o + 4 * i + 1] << 16 | m[o + 4 * i + 2] << 8 | m[o + 4 * i + 3];
-    for (let i = 16; i < 64; i++) {
-      const a2 = w[i - 15], c2 = w[i - 2], s0 = (a2 >>> 7 | a2 << 25) ^ (a2 >>> 18 | a2 << 14) ^ a2 >>> 3, s1 = (c2 >>> 17 | c2 << 15) ^ (c2 >>> 19 | c2 << 13) ^ c2 >>> 10;
-      w[i] = w[i - 16] + s0 + w[i - 7] + s1 | 0;
-    }
-    let [a, b, c, d, e, f, g, q] = H;
-    for (let i = 0; i < 64; i++) {
-      const S1 = (e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7), ch = e & f ^ ~e & g, t1 = q + S1 + ch + k[i] + w[i] | 0, S0 = (a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10), mj = a & b ^ a & c ^ b & c, t2 = S0 + mj | 0;
-      q = g;
-      g = f;
-      f = e;
-      e = d + t1 | 0;
-      d = c;
-      c = b;
-      b = a;
-      a = t1 + t2 | 0;
-    }
-    H = H.map((x, i) => x + [a, b, c, d, e, f, g, q][i] | 0);
-  }
-  return H.map((x) => ("00000000" + (x >>> 0).toString(16)).slice(-8)).join("");
-}
-const sha = function(s) {
-  return Promise.resolve(sha256js(s));
-};
-const save = () => ls.s("igez:" + me, JSON.stringify(S)), B = () => S.batches.find((x) => x.id == S.a) || S.batches[0];
-const qt = (q) => q.parts.reduce((a, p) => ({ g: a.g + (+p.got || 0), m: a.m + (+p.max || 0) }), { g: 0, m: 0 });
-const tot = (r) => {
-  let g = 0, m = 0;
-  r.qs.forEach((q) => {
-    const t = qt(q);
-    g += t.g;
-    m += t.m;
-  });
-  return { g, m, p: m ? g / m * 100 : 0 };
-};
-const grade = (p, b) => p >= b.astar ? "A*" : p >= b.a ? "A" : p >= b.b ? "B" : p >= b.c ? "C" : p >= b.d ? "D" : "U";
-$("lf").onsubmit = (e) => __async(null, null, function* () {
-  var _a;
-  e.preventDefault();
-  const em = $("em").value.trim().toLowerCase(), pw = $("pw").value.trim();
-  let h = "";
-  try {
-    h = yield sha(em + ":" + pw);
-  } catch (x) {
-    return $("lerr").textContent = "Sign-in error: " + x.message;
-  }
-  if (!T.some((t) => t.e === em && t.h === h)) return $("lerr").textContent = "Wrong email or password.";
-  me = em;
-  try {
-    S = JSON.parse(ls.g("igez:" + me));
-  } catch (e2) {
-  }
-  if (!S || !((_a = S.batches) == null ? void 0 : _a.length)) S = { a: "b1", batches: [mkB("b1", "Grade 9")] };
-  K = ls.g("igezk:" + me) || "";
-  $("who").textContent = me;
-  $("login").hidden = true;
-  $("app").hidden = false;
-  try {
-    tab("mark");
-    render();
-  } catch (x) {
-    alert("Error: " + x.message);
-  }
-});
-$("out").onclick = () => location.reload();
-function tab(t) {
-  ["batches", "mark", "report", "key"].forEach((x) => $("t-" + x).hidden = x !== t);
-  document.querySelectorAll(".tabs button").forEach((b) => b.className = b.dataset.t === t ? "" : "g");
-}
-document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => tab(b.dataset.t));
-function render() {
-  const b = B(), rs = b.res.map((r) => __spreadValues({ r }, tot(r))), ps = rs.map((x) => x.p).sort((x, y) => x - y), n = ps.length;
-  $("bsel").innerHTML = S.batches.map((x) => `<option value="${x.id}" ${x.id == b.id ? "selected" : ""}>${esc(x.name)}</option>`).join("");
-  $("kn").textContent = n;
-  $("ka").textContent = n ? (ps.reduce((a, c) => a + c, 0) / n).toFixed(1) + "%" : "\u2014";
-  $("kmed").textContent = n ? (n % 2 ? ps[(n - 1) / 2] : (ps[n / 2 - 1] + ps[n / 2]) / 2).toFixed(1) + "%" : "\u2014";
-  $("ksp").textContent = n ? ps[0].toFixed(0) + "\u2013" + ps[n - 1].toFixed(0) + "%" : "\u2014";
-  for (const k in b.b) $("b_" + k).value = b.b[k];
-  const d = {};
-  ["A*", "A", "B", "C", "D", "U"].forEach((g) => d[g] = 0);
-  rs.forEach((x) => d[grade(x.p, b.b)]++);
-  $("dist").innerHTML = Object.keys(d).map((g) => {
-    const c = d[g];
-    return `<div class="row"><b style="flex:0 0 30px">${g}</b><div class="bar"><i style="width:${n ? c / n * 100 : 0}%"></i></div><span style="flex:0 0 30px">${c}</span></div>`;
-  }).join("");
-  $("rtab").innerHTML = rs.map((x) => `<tr><td>${esc(x.r.name)}</td><td>${x.g}/${x.m}</td><td>${x.p.toFixed(1)}%</td><td>${grade(x.p, b.b)}</td><td><button class="g" onclick="del('${x.r.id}')">Delete</button></td></tr>`).join("") || "<tr><td colspan=5 class=m>No marked papers yet.</td></tr>";
-  $("rsel").innerHTML = '<option value="*">All students</option>' + b.res.map((r) => `<option value="${r.id}">${esc(r.name)}</option>`).join("");
-  $("rsel").value = cur;
-  if ($("rsel").value !== cur) {
-    cur = "*";
-    $("rsel").value = "*";
-  }
-  const L = cur === "*" ? b.res : b.res.filter((r) => r.id === cur);
-  $("rep").innerHTML = L.map((r) => repHTML(r, b)).join("") || '<p class="m no-print">Mark a paper to see its report.</p>';
-}
-const del = (id) => {
-  const b = B();
-  b.res = b.res.filter((r) => r.id !== id);
-  save();
-  render();
-};
-function ed(id, qi, pi, v) {
-  const r = B().res.find((x) => x.id === id), p = r.qs[qi].parts[pi];
-  p.got = Math.max(0, Math.min(+p.max, +v || 0));
-  save();
-  render();
-}
-function repHTML(r, b) {
-  const t = tot(r), G = grade(t.p, b.b);
-  return `<section class="rp"><h1>Report: ${esc(r.exam || b.name)}</h1><span class="tag">${mo ? "Mistakes-Focused Version" : "Full Marked Script"}</span><p class="ctr">Student: ${esc(r.name)}</p><hr class="blue">
- <div class="box"><b>Final Grade</b><div class="big">${t.g} / ${t.m}</div><div class="m">${t.p.toFixed(1)}% \xB7 Grade ${G}</div></div>
- <table class="toc"><tr><th>Question</th><th>Grade</th></tr>${r.qs.map((q) => {
-    const a = qt(q);
-    return `<tr class="${a.g >= a.m ? "ok" : "bad"}"><td>Q${esc(q.n)}</td><td>${a.g}/${a.m}</td></tr>`;
-  }).join("")}</table>
- <h3 style="margin-top:16px">Feedback Summary</h3><ul>${(r.sum || []).map((s) => `<li><b>${esc(s.title)}:</b> ${esc(s.detail)}</li>`).join("")}</ul>
- ${r.qs.map((q, qi) => {
-    const a = qt(q);
-    return `<div class="q"><div class="qh"><span>Question ${esc(q.n)}</span><span>${a.g} / ${a.m}</span></div>${q.text ? `<p>${esc(q.text)}</p>` : ""}${q.parts.map((p, pi) => part(r, q, p, qi, pi)).join("")}</div>`;
-  }).join("")}</section>`;
-}
-function part(r, q, p, qi, pi) {
-  const full = +p.got >= +p.max, none = +p.got <= 0;
-  const mk = full ? '<span class="tk">\u2713</span>' : none ? '<span class="cr">\u2717</span>' : '<span class="tk">\u2713</span><span class="cr">\u2717</span>';
-  const sc = `${mk} <input class="sc no-print" type="number" step="0.5" min="0" max="${p.max}" value="${p.got}" onchange="ed('${r.id}',${qi},${pi},this.value)"><span class="pr">${p.got}</span> / ${p.max}`;
-  if (full) return `<div class="p ok"><div class="ph"><span>Part ${esc(p.p)}</span><span>${sc}</span></div>Answered correctly.</div>`;
-  return `<div class="p bad"><div class="ph"><span>Part ${esc(p.p)}</span><span>${sc}</span></div>
- <dl><dt>Question</dt><dd>${esc(p.q)}</dd><dt>Student Answer</dt><dd>${esc(p.ans)}</dd><dt>Correct Answer</dt><dd>${esc(p.key)}</dd></dl>
- <div class="ev"><dl><dt>Mistakes</dt><dd>${esc(p.mistake)}</dd><dt>Feedback</dt><dd>${esc(p.fb)}</dd></dl></div></div>`;
-}
-$("bsel").onchange = (e) => {
-  S.a = e.target.value;
-  save();
-  render();
-};
-$("rsel").onchange = (e) => {
-  cur = e.target.value;
-  render();
-};
-$("nb").onsubmit = (e) => {
-  e.preventDefault();
-  const n = $("nbn").value.trim();
-  if (!n) return;
-  const x = mkB("b" + Date.now(), n);
-  S.batches.push(x);
-  S.a = x.id;
-  $("nbn").value = "";
-  save();
-  render();
-};
-$("db").onclick = () => {
-  if (S.batches.length < 2) return alert("Keep at least one batch.");
-  if (!confirm("Delete this batch and its results?")) return;
-  S.batches = S.batches.filter((x) => x.id !== S.a);
-  S.a = S.batches[0].id;
-  save();
-  render();
-};
-$("sb").onclick = () => {
-  const b = B();
-  for (const k in b.b) b.b[k] = +$("b_" + k).value || 0;
-  save();
-  render();
-};
-$("auto").onclick = () => {
-  const b = B(), p = b.res.map((r) => tot(r).p).sort((x, y) => x - y);
-  if (p.length < 3) return alert("Mark at least 3 papers first (10+ gives better boundaries).");
-  const v = [90, 75, 55, 35, 20].map((x) => Math.round(p[Math.min(p.length - 1, Math.floor(x / 100 * p.length))]));
-  v.forEach((x, i) => {
-    if (i && x >= v[i - 1]) v[i] = v[i - 1] - 1;
-  });
-  ["astar", "a", "b", "c", "d"].forEach((k, i) => b.b[k] = Math.max(0, v[i]));
-  save();
-  render();
-};
-$("mo").onclick = (e) => {
-  mo = !mo;
-  e.target.textContent = "Mistakes-focused: " + (mo ? "ON" : "OFF");
-  render();
-};
-$("pdf").onclick = () => window.print();
-$("csv").onclick = () => {
-  const b = B(), rows = [["Batch", "Student", "Score", "Max", "Percent", "Grade"]];
-  b.res.forEach((r) => {
-    const t = tot(r);
-    rows.push([b.name, r.name, t.g, t.m, t.p.toFixed(1), grade(t.p, b.b)]);
-  });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }));
-  a.download = b.name.replace(/\s+/g, "-") + ".csv";
-  a.click();
-};
-$("kf").onsubmit = (e) => {
-  e.preventDefault();
-  K = $("ki").value.trim();
-  ls.s("igezk:" + me, K);
-  $("kmsg").textContent = K ? "Key saved (kept in this browser tab if storage is blocked)." : "Key removed.";
-};
-const b64 = (f) => new Promise((r) => {
-  const x = new FileReader();
-  x.onload = () => r(x.result.split(",")[1]);
-  x.readAsDataURL(f);
-});
-const mime = (f) => f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "image/jpeg");
-const PROMPT = `You are a strict, fair Pearson Edexcel / Cambridge examiner. You get the question paper, the mark scheme and ONE student's script. Mark every question part against the mark scheme, awarding partial marks. Read handwriting carefully. Return JSON only: {"student":"name or ID from the script","summary":[{"title":"short theme of a conceptual gap","detail":"what the student did wrong and the correct idea, citing the question"}],"questions":[{"n":"1","text":"short stem","parts":[{"p":"a(i)","max":1,"got":1,"q":"the question","ans":"student's answer transcribed","key":"correct answer from mark scheme","mistake":"what lost marks, empty if full marks","fb":"how to fix it, empty if full marks"}]}]}. Include every part, even correct ones. got must be between 0 and max.`;
-function gem(parts) {
-  return __async(this, null, function* () {
-    var _a;
-    for (let i = 0; i < 3; i++) {
-      const r = yield fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": K }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.1 } }) });
-      const d = yield r.json();
-      if (r.ok) return JSON.parse(d.candidates[0].content.parts[0].text);
-      if (![429, 503].indexOf(r.status) > -1 || i == 2) throw Error(((_a = d.error) == null ? void 0 : _a.message) || "HTTP " + r.status);
-      yield new Promise((s) => setTimeout(s, 2e3 * (i + 1)));
-    }
-  });
-}
-$("go").onclick = () => __async(null, null, function* () {
-  if (!K) return alert("Add your Gemini API key in the API key tab first.");
-  const qp = $("fq").files[0], ms = $("fm").files[0], ss = Array.from($("fs").files);
-  if (!qp || !ms || !ss.length) return alert("Choose the question paper, mark scheme and at least one student sheet.");
-  const base = [{ text: "QUESTION PAPER:" }, { inlineData: { mimeType: mime(qp), data: yield b64(qp) } }, { text: "MARK SCHEME:" }, { inlineData: { mimeType: mime(ms), data: yield b64(ms) } }], b = B();
-  $("prog").innerHTML = ss.map((f, i) => `<div class="st" id="s${i}">${esc(f.name)} \u2014 waiting</div>`).join("");
-  for (let i = 0; i < ss.length; i++) {
-    const f = ss[i], el = $("s" + i);
-    el.textContent = f.name + " \u2014 marking\u2026";
-    try {
-      const j = yield gem([{ text: PROMPT }, ...base, { text: "STUDENT SCRIPT:" }, { inlineData: { mimeType: mime(f), data: yield b64(f) } }]);
-      b.res.unshift({ id: "r" + Date.now() + i, name: j.student || f.name.replace(/\.\w+$/, ""), exam: qp.name.replace(/\.\w+$/, ""), qs: j.questions, sum: j.summary || [] });
+
+    window.delPaper = (id) => {
+      const b = B();
+      b.res = b.res.filter((r) => r.id !== id);
       save();
-      el.textContent = f.name + " \u2014 \u2713 done";
-    } catch (e) {
-      el.innerHTML = esc(f.name) + ' \u2014 <span class="err">\u2717 ' + esc(e.message) + "</span>";
-    }
-  }
-  render();
-});
+      render();
+    };
 
-document.getElementById("ld").style.display="none";</script></body></html
-                                                                    
+    window.edMark = (id, qi, pi, v) => {
+      const r = B().res.find((x) => x.id === id);
+      if (!r) return;
+      const p = r.qs[qi].parts[pi];
+      p.got = Math.max(0, Math.min(+p.max, +v || 0));
+      save();
+      render();
+    };
+
+    function repHTML(r, b) {
+      const t = tot(r);
+      const G = grade(t.p, b.b);
+      return `<section class="rp">
+        <h1>Report: ${esc(r.exam || b.name)}</h1>
+        <span class="tag">${mo ? "Mistakes-Focused Version" : "Full Marked Script"}</span>
+        <p class="ctr">Student: ${esc(r.name)}</p><hr class="blue">
+        <div class="box"><b>Final Grade</b><div class="big">${t.g} / ${t.m}</div><div class="m">${t.p.toFixed(1)}% · Grade ${G}</div></div>
+        <table class="toc"><tr><th>Question</th><th>Grade</th></tr>${(r.qs || []).map((q) => {
+          const a = qt(q);
+          return `<tr class="${a.g >= a.m ? "ok" : "bad"}"><td>Q${esc(q.n)}</td><td>${a.g}/${a.m}</td></tr>`;
+        }).join("")}</table>
+        <h3 style="margin-top:16px">Feedback Summary</h3>
+        <ul>${(r.sum || []).map((s) => `<li><b>${esc(s.title)}:</b> ${esc(s.detail)}</li>`).join("")}</ul>
+        ${(r.qs || []).map((q, qi) => {
+          const a = qt(q);
+          return `<div class="q"><div class="qh"><span>Question ${esc(q.n)}</span><span>${a.g} / ${a.m}</span></div>${q.text ? `<p>${esc(q.text)}</p>` : ""}${(q.parts || []).map((p, pi) => partHTML(r, q, p, qi, pi)).join("")}</div>`;
+        }).join("")}
+      </section>`;
+    }
+
+    function partHTML(r, q, p, qi, pi) {
+      const full = +p.got >= +p.max;
+      const none = +p.got <= 0;
+      const mk = full ? '<span class="tk">✓</span>' : none ? '<span class="cr">✗</span>' : '<span class="tk">✓</span><span class="cr">✗</span>';
+      const sc = `${mk} <input class="sc no-print" type="number" step="0.5" min="0" max="${p.max}" value="${p.got}" onchange="edMark('${esc(r.id)}',${qi},${pi},this.value)"><span class="pr">${p.got}</span> / ${p.max}`;
+      if (full && mo) return `<div class="p ok"><div class="ph"><span>Part ${esc(p.p)}</span><span>${sc}</span></div>Answered correctly.</div>`;
+      return `<div class="p bad"><div class="ph"><span>Part ${esc(p.p)}</span><span>${sc}</span></div>
+        <dl><dt>Question</dt><dd>${esc(p.q)}</dd><dt>Student Answer</dt><dd>${esc(p.ans)}</dd><dt>Correct Answer</dt><dd>${esc(p.key)}</dd></dl>
+        <div class="ev"><dl><dt>Mistakes</dt><dd>${esc(p.mistake)}</dd><dt>Feedback</dt><dd>${esc(p.fb)}</dd></dl></div></div>`;
+    }
+
+    $("bsel").onchange = (e) => { S.a = e.target.value; save(); render(); renderChat(); };
+    $("rsel").onchange = (e) => { cur = e.target.value; render(); };
+    $("nb").onsubmit = (e) => {
+      e.preventDefault();
+      const n = $("nbn").value.trim();
+      if (!n) return;
+      const x = mkB("b" + Date.now(), n);
+      S.batches.push(x);
+      S.a = x.id;
+      $("nbn").value = "";
+      save(); render(); renderChat();
+    };
+    $("db").onclick = () => {
+      if (S.batches.length < 2) return showBanner("Keep at least one batch.");
+      S.batches = S.batches.filter((x) => x.id !== S.a);
+      S.a = S.batches[0].id;
+      save(); render(); renderChat();
+    };
+    $("sb").onclick = () => {
+      const b = B();
+      for (const k in b.b) b.b[k] = +$("b_" + k).value || 0;
+      save(); render();
+    };
+    $("auto").onclick = () => {
+      const b = B();
+      const p = b.res.map((r) => tot(r).p).sort((x, y) => x - y);
+      if (p.length < 3) return showBanner("Mark at least 3 papers first (10+ gives better boundaries).");
+      const v = [90, 75, 55, 35, 20].map((x) => Math.round(p[Math.min(p.length - 1, Math.floor((x / 100) * p.length))]));
+      v.forEach((x, i) => { if (i && x >= v[i - 1]) v[i] = v[i - 1] - 1; });
+      ["astar", "a", "b", "c", "d"].forEach((k, i) => { b.b[k] = Math.max(0, v[i]); });
+      save(); render();
+    };
+    $("mo").onclick = (e) => {
+      mo = !mo;
+      e.target.textContent = "Mistakes-focused: " + (mo ? "ON" : "OFF");
+      render();
+    };
+    $("pdf").onclick = () => window.print();
+    $("csv").onclick = () => {
+      const b = B();
+      const rows = [["Batch", "Student", "Score", "Max", "Percent", "Grade"]];
+      b.res.forEach((r) => { const t = tot(r); rows.push([b.name, r.name, t.g, t.m, t.p.toFixed(1), grade(t.p, b.b)]); });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }));
+      a.download = b.name.replace(/\s+/g, "-") + ".csv";
+      a.click();
+    };
+
+    $("kf").onsubmit = async (e) => {
+      e.preventDefault();
+      K = $("ki").value.trim();
+      MODEL = $("mdl").value || "gemini-2.5-flash";
+      ls.s("igezk:" + me, K);
+      ls.s("igezm:" + me, MODEL);
+      const res = await checkApiStatus(K, MODEL);
+      $("kmsg").textContent = (K ? "Key saved. " : "Key removed. ") + res.detail;
+    };
+    $("testapi").onclick = async () => {
+      const res = await checkApiStatus($("ki").value.trim() || K, $("mdl").value || MODEL);
+      $("kmsg").textContent = res.detail;
+    };
+
+    const b64 = (f) => new Promise((r, rej) => {
+      const x = new FileReader();
+      x.onload = () => r(String(x.result).split(",")[1]);
+      x.onerror = rej;
+      x.readAsDataURL(f);
+    });
+    const mime = (f) => f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "image/jpeg");
+
+    const PROMPT = `You are a strict, fair Pearson Edexcel / Cambridge examiner. You get the question paper, the mark scheme and ONE student's script. Mark every question part against the mark scheme, awarding partial marks. Read handwriting carefully. Return JSON only: {"student":"name or ID from the script","summary":[{"title":"short theme of a conceptual gap","detail":"what the student did wrong and the correct idea, citing the question"}],"questions":[{"n":"1","text":"short stem","parts":[{"p":"a(i)","max":1,"got":1,"q":"the question","ans":"student's answer transcribed","key":"correct answer from mark scheme","mistake":"what lost marks, empty if full marks","fb":"how to fix it, empty if full marks"}]}]}. Include every part, even correct ones. got must be between 0 and max.`;
+
+    async function callGeminiContents(model, contents, { json = false, systemInstruction = "" } = {}) {
+      const candidates = [model, "gemini-2.5-flash"].filter((v, i, a) => a.indexOf(v) === i);
+      let lastErr;
+      for (const m of candidates) {
+        for (let i = 0; i < 3; i++) {
+          const body = {
+            contents,
+            generationConfig: {
+              temperature: json ? 0.1 : 0.4,
+              ...(json ? { responseMimeType: "application/json" } : {})
+            }
+          };
+          if (systemInstruction) body.systemInstruction = { parts: [{ text: systemInstruction }] };
+          const t0 = performance.now();
+          let r, d;
+          try {
+            r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": K },
+              body: JSON.stringify(body)
+            });
+            d = await r.json().catch(() => ({}));
+          } catch (netErr) {
+            setApiPills("off", "API: Offline");
+            throw new Error("API unreachable: " + netErr.message);
+          }
+          const ms = Math.round(performance.now() - t0);
+          if (r.ok) {
+            setApiPills("ok", `API: Online (${ms}ms)`);
+            const text = d.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+            if (!text.trim()) throw new Error(`Empty response from ${m}`);
+            return { text, modelUsed: m };
+          }
+          lastErr = new Error(`${m}: ${d.error?.message || "HTTP " + r.status}`);
+          if (r.status === 401 || r.status === 403) {
+            setApiPills("off", "API: Key error");
+            throw lastErr;
+          }
+          if (r.status === 404) {
+            setApiPills("chk", "API: Model 404");
+            break;
+          }
+          setApiPills("off", `API: Error ${r.status}`);
+          if (![429, 503].includes(r.status) || i === 2) throw lastErr;
+          await new Promise((s) => setTimeout(s, 2000 * (i + 1)));
+        }
+      }
+      throw lastErr || new Error("Gemini request failed.");
+    }
+
+    async function markOneFile(file, baseParts, qpName, batch, statusEl) {
+      statusEl.innerHTML = `<span>${esc(file.name)}</span><span class="m">marking (${esc(MODEL)})…</span>`;
+      const data = await b64(file);
+      const { text, modelUsed } = await callGeminiContents(MODEL, [{
+        role: "user",
+        parts: [
+          { text: PROMPT },
+          ...baseParts,
+          { text: "STUDENT SCRIPT:" },
+          { inlineData: { mimeType: mime(file), data } }
+        ]
+      }], { json: true });
+      const cleaned = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const j = JSON.parse(cleaned);
+      batch.res.unshift({
+        id: "r" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name: j.student || file.name.replace(/\.\w+$/, ""),
+        exam: qpName.replace(/\.\w+$/, ""),
+        qs: j.questions || [],
+        sum: j.summary || []
+      });
+      save();
+      statusEl.innerHTML = `<span>${esc(file.name)}</span><span style="color:var(--g)">✓ done (${esc(modelUsed)})</span>`;
+    }
+
+    $("stop").onclick = () => { abortRun = true; $("stop").disabled = true; };
+
+    $("go").onclick = async () => {
+      showBanner("");
+      if (!K) return showBanner("Add your Gemini API key in the API key tab first.");
+      const qp = $("fq").files[0];
+      const ms = $("fm").files[0];
+      const maxFiles = Math.max(1, Math.min(50, +$("maxf").value || 20));
+      const conc = Math.max(1, Math.min(6, +$("conc").value || 3));
+      const allFiles = Array.from($("fs").files);
+      if (!qp || !ms || !allFiles.length) return showBanner("Choose the question paper, mark scheme and at least one student sheet.");
+
+      const ss = allFiles.slice(0, maxFiles);
+      abortRun = false;
+      $("go").disabled = true;
+      $("stop").hidden = false;
+      $("stop").disabled = false;
+
+      const base = [
+        { text: "QUESTION PAPER:" },
+        { inlineData: { mimeType: mime(qp), data: await b64(qp) } },
+        { text: "MARK SCHEME:" },
+        { inlineData: { mimeType: mime(ms), data: await b64(ms) } }
+      ];
+      const b = B();
+      $("prog").innerHTML = ss.map((f, i) => `<div class="st" id="s${i}"><span>${esc(f.name)}</span><span class="m">waiting</span></div>`).join("");
+
+      let idx = 0;
+      async function worker() {
+        while (idx < ss.length && !abortRun) {
+          const i = idx++;
+          const f = ss[i];
+          const el = $("s" + i);
+          try {
+            await markOneFile(f, base, qp.name, b, el);
+          } catch (e) {
+            el.innerHTML = `<span>${esc(f.name)}</span><span class="err">✗ ${esc(e.message)} <button class="g" style="padding:2px 8px;font-size:11px" onclick="retryFile(${i})">Retry</button></span>`;
+          }
+        }
+      }
+
+      window.__batchFiles = ss;
+      window.__batchBase = base;
+      window.__qpName = qp.name;
+      window.retryFile = async (i) => {
+        const f = window.__batchFiles?.[i];
+        if (!f) return;
+        try {
+          await markOneFile(f, window.__batchBase, window.__qpName, B(), $("s" + i));
+          render();
+        } catch (e) {
+          $("s" + i).innerHTML = `<span>${esc(f.name)}</span><span class="err">✗ ${esc(e.message)}</span>`;
+        }
+      };
+
+      await Promise.all(Array.from({ length: Math.min(conc, ss.length) }, worker));
+      $("go").disabled = false;
+      $("stop").hidden = true;
+      render();
+    };
+
+    // AI Chat with real multi-turn history and safe text context
+    function buildChatContext(scope) {
+      const b = B();
+      if (scope === "none" || !b.res.length) return "";
+      const lines = [`Batch: ${b.name}`, `Boundaries: A*=${b.b.astar}%, A=${b.b.a}%, B=${b.b.b}%, C=${b.b.c}%, D=${b.b.d}%`, `Papers (${b.res.length}):`];
+      for (const r of b.res) {
+        const t = tot(r);
+        const g = grade(t.p, b.b);
+        const badParts = [];
+        (r.qs || []).forEach((q) => (q.parts || []).forEach((p) => {
+          if (+p.got < +p.max) badParts.push(`Q${q.n}${p.p} (${p.got}/${p.max}): ${p.mistake || p.fb || "missed"}`);
+        }));
+        const limit = scope === "all" ? badParts.length : 5;
+        const summaryText = (r.sum || []).map((s) => `${s.title}: ${s.detail}`).join("; ");
+        lines.push(`- ${r.name}: ${t.g}/${t.m} (${t.p.toFixed(1)}%, ${g})${summaryText ? ` | Summary: ${summaryText}` : ""}${badParts.length ? ` | Mistakes: ${badParts.slice(0, limit).join(" ; ")}` : ""}`);
+        if (lines.join("\n").length > 18000) {
+          lines.push("... (remaining papers truncated for context limit)");
+          break;
+        }
+      }
+      return lines.join("\n");
+    }
+
+    function renderChat() {
+      const b = B();
+      if (!Array.isArray(b.chat)) b.chat = [];
+      const box = $("cbox");
+      if (!b.chat.length) {
+        box.innerHTML = `<div class="msg a">Ask me anything about <b>${esc(b.name)}</b> — e.g., common mistakes, grade curve advice, individual student feedback, or practice questions.</div>`;
+        return;
+      }
+      const items = b.chat.map((m) => {
+        const cls = m.role === "user" ? "u" : (m.error ? "err-msg" : "a");
+        return `<div class="msg ${cls}">${esc(m.text)}</div>`;
+      });
+      if (chatBusy) items.push(`<div class="msg a m">Thinking…</div>`);
+      box.innerHTML = items.join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    $("cclear").onclick = () => {
+      B().chat = [];
+      $("cerr").textContent = "";
+      save();
+      renderChat();
+    };
+
+    $("cf").onsubmit = async (e) => {
+      e.preventDefault();
+      if (chatBusy) return;
+      $("cerr").textContent = "";
+      showBanner("");
+      if (!K) {
+        $("cerr").textContent = "Add your Gemini API key in the API key tab first.";
+        return;
+      }
+      const prompt = $("ci").value.trim();
+      if (!prompt) return;
+
+      const b = B();
+      if (!Array.isArray(b.chat)) b.chat = [];
+      b.chat.push({ role: "user", text: prompt });
+      $("ci").value = "";
+      chatBusy = true;
+      $("csend").disabled = true;
+      save();
+      renderChat();
+
+      const ctx = buildChatContext($("cscope").value);
+      const sys = `You are an experienced IGCSE/A-Level examiner and teaching assistant for IG is EZ. Be concise, accurate, and actionable.${ctx ? "\n\nCONTEXT:\n" + ctx : ""}`;
+      const historyContents = b.chat
+        .filter((m) => !m.error)
+        .slice(-10)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+      try {
+        const { text, modelUsed } = await callGeminiContents(MODEL, historyContents, { systemInstruction: sys });
+        b.chat.push({ role: "model", text: `${text}\n\n[${modelUsed}]` });
+      } catch (err) {
+        $("cerr").textContent = err.message;
+        b.chat.push({ role: "model", text: "Error: " + err.message, error: true });
+      } finally {
+        chatBusy = false;
+        $("csend").disabled = false;
+        save();
+        renderChat();
+      }
+    };
+  </script>
+</body>
+</html>
